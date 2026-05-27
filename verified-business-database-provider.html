@@ -1,0 +1,920 @@
+<!--
+  DIGIBROOD | Verified Business Database Provider
+  Elementor-compatible HTML section (paste inside an HTML widget)
+  Scope: All CSS namespaced under #dgb-vbdb to avoid theme/global conflicts
+  Brand: #FF7617 / #323232
+-->
+
+<section id="dgb-vbdb" aria-label="Verified Business Database Provider by DIGIBROOD">
+
+  <!-- ============== SCOPED STYLES ============== -->
+  <style>
+    #dgb-vbdb, #dgb-vbdb *, #dgb-vbdb *::before, #dgb-vbdb *::after { box-sizing: border-box; }
+    #dgb-vbdb { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      color: #1a1a1a !important;
+      line-height: 1.6 !important;
+      background: #ffffff !important;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    #dgb-vbdb .vbdb-wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+    #dgb-vbdb p { margin: 0 0 14px !important; color: #4a4a4a !important; font-size: 16px !important; }
+    #dgb-vbdb h1, #dgb-vbdb h2, #dgb-vbdb h3, #dgb-vbdb h4 { margin: 0 0 16px !important; color: #131313 !important; font-weight: 800 !important; letter-spacing: -0.02em !important; line-height: 1.15 !important; }
+    #dgb-vbdb a { text-decoration: none !important; }
+    #dgb-vbdb img { max-width: 100%; height: auto; display: block; }
+
+    /* Section base */
+    #dgb-vbdb .vbdb-sec { padding: 90px 0; position: relative; }
+    #dgb-vbdb .vbdb-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,118,23,0.08); color: #FF7617 !important;
+      font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    #dgb-vbdb .vbdb-eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:#FF7617; box-shadow:0 0 0 4px rgba(255,118,23,.18); }
+
+    /* ===== HERO ===== */
+    #dgb-vbdb .vbdb-hero {
+      position: relative;
+      padding: 110px 0 90px;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(255,118,23,.14), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(50,50,50,.07), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #fbfafa 100%);
+      overflow: hidden;
+    }
+    #dgb-vbdb .vbdb-hero::before{
+      content:""; position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(50,50,50,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(50,50,50,.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(800px 500px at 50% 30%, #000 40%, transparent 75%);
+      -webkit-mask-image: radial-gradient(800px 500px at 50% 30%, #000 40%, transparent 75%);
+      pointer-events: none;
+    }
+    #dgb-vbdb .vbdb-hero-grid { display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; position: relative; z-index: 1;}
+    #dgb-vbdb .vbdb-hero h1 { font-size: clamp(34px, 5vw, 60px) !important; }
+    #dgb-vbdb .vbdb-hero h1 .vbdb-stroke { 
+      -webkit-text-stroke: 2px #FF7617; color: transparent !important;
+      background: none !important; -webkit-text-fill-color: transparent;
+    }
+    #dgb-vbdb .vbdb-hero h1 .vbdb-grad {
+      background: linear-gradient(90deg,#FF7617,#ff9a4d) !important;
+      -webkit-background-clip: text !important; background-clip: text !important;
+      -webkit-text-fill-color: transparent !important; color: transparent !important;
+    }
+    #dgb-vbdb .vbdb-hero p.vbdb-lead { font-size: 18px !important; color: #3a3a3a !important; max-width: 560px; }
+    #dgb-vbdb .vbdb-cta-row { display:flex; flex-wrap:wrap; gap: 14px; margin-top: 28px; }
+    #dgb-vbdb .vbdb-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 26px; border-radius: 14px;
+      font-weight: 700 !important; font-size: 15px !important;
+      transition: all .25s ease; border: 0; cursor: pointer;
+    }
+    #dgb-vbdb .vbdb-btn-primary {
+      background: linear-gradient(135deg,#FF7617 0%,#ff8a3a 100%) !important;
+      color: #fff !important; box-shadow: 0 12px 28px -10px rgba(255,118,23,.55);
+    }
+    #dgb-vbdb .vbdb-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -10px rgba(255,118,23,.65); }
+    #dgb-vbdb .vbdb-btn-ghost {
+      background: #fff !important; color: #131313 !important;
+      border: 1.5px solid #e6e6e6 !important;
+    }
+    #dgb-vbdb .vbdb-btn-ghost:hover { border-color:#131313 !important; }
+    #dgb-vbdb .vbdb-btn svg { width: 18px; height: 18px; }
+
+    #dgb-vbdb .vbdb-hero-trust { display:flex; gap:26px; margin-top: 34px; flex-wrap: wrap;}
+    #dgb-vbdb .vbdb-hero-trust > div { display:flex; align-items:center; gap:10px; font-size: 14px !important; color:#444 !important; font-weight:600 !important;}
+    #dgb-vbdb .vbdb-hero-trust svg{ width:18px; height:18px; color:#FF7617;}
+
+    /* Hero card mock */
+    #dgb-vbdb .vbdb-mock {
+      position: relative; padding: 26px;
+      background: #ffffff; border-radius: 22px;
+      box-shadow: 0 30px 60px -20px rgba(20,20,20,.18), 0 0 0 1px rgba(20,20,20,.04);
+      transform: rotate(-1.2deg);
+      animation: vbdbFloat 6s ease-in-out infinite;
+    }
+    @keyframes vbdbFloat { 0%,100%{transform: translateY(0) rotate(-1.2deg);} 50%{transform: translateY(-10px) rotate(-1.2deg);} }
+    #dgb-vbdb .vbdb-mock-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom: 1px dashed #ececec; margin-bottom: 14px;}
+    #dgb-vbdb .vbdb-mock-head strong{ font-size: 13px !important; letter-spacing:.04em; color:#131313 !important; text-transform: uppercase;}
+    #dgb-vbdb .vbdb-mock-pill { font-size:11px !important; font-weight:700 !important; padding:5px 10px; border-radius:999px; background:rgba(34,160,90,.1); color:#1f7a45 !important;}
+    #dgb-vbdb .vbdb-mock-row { display:grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; border-bottom:1px solid #f3f3f3; align-items:center;}
+    #dgb-vbdb .vbdb-mock-row:last-child{border-bottom:0;}
+    #dgb-vbdb .vbdb-mock-row .nm { font-weight:700 !important; color:#131313 !important; font-size:14px !important;}
+    #dgb-vbdb .vbdb-mock-row .sub { font-size:12px !important; color:#7a7a7a !important; margin-top:2px;}
+    #dgb-vbdb .vbdb-mock-tag { font-size:11px !important; padding:4px 9px; border-radius:6px; font-weight:700 !important;}
+    #dgb-vbdb .vbdb-mock-tag.ok { background: rgba(34,160,90,.1); color:#1f7a45 !important;}
+    #dgb-vbdb .vbdb-mock-tag.live { background: rgba(255,118,23,.12); color:#cc5a08 !important; position:relative; padding-left:16px;}
+    #dgb-vbdb .vbdb-mock-tag.live::before{content:""; width:6px; height:6px; border-radius:50%; background:#FF7617; position:absolute; left:6px; top:50%; transform:translateY(-50%); animation: vbdbPulse 1.4s infinite;}
+    @keyframes vbdbPulse { 0%{box-shadow:0 0 0 0 rgba(255,118,23,.7);} 70%{box-shadow:0 0 0 7px rgba(255,118,23,0);} 100%{box-shadow:0 0 0 0 rgba(255,118,23,0);}}
+    #dgb-vbdb .vbdb-mock-foot{ margin-top:14px; display:flex; justify-content:space-between; align-items:center; padding-top: 12px; border-top:1px dashed #ececec;}
+    #dgb-vbdb .vbdb-mock-foot small{ font-size:11px !important; color:#7a7a7a !important;}
+    #dgb-vbdb .vbdb-mock-bar{ width:100%; height:6px; background:#f1f1f1; border-radius:99px; overflow:hidden; margin-top:10px;}
+    #dgb-vbdb .vbdb-mock-bar > i{ display:block; height:100%; background: linear-gradient(90deg,#FF7617,#ff9a4d); border-radius:99px; animation: vbdbBar 3s ease-in-out infinite;}
+    @keyframes vbdbBar { 0%{width:14%;} 50%{width:78%;} 100%{width:96%;} }
+
+    /* ===== STAT STRIP ===== */
+    #dgb-vbdb .vbdb-strip {
+      background: #131313; color:#fff; padding: 34px 0;
+    }
+    #dgb-vbdb .vbdb-strip-row { display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    #dgb-vbdb .vbdb-strip h3 { color:#fff !important; font-size: 36px !important; font-weight: 800 !important; margin:0 !important;}
+    #dgb-vbdb .vbdb-strip h3 span { color:#FF7617 !important;}
+    #dgb-vbdb .vbdb-strip p { color: rgba(255,255,255,.7) !important; font-size: 13px !important; margin:6px 0 0 !important; text-transform: uppercase; letter-spacing:.08em;}
+
+    /* ===== "NOT vs ARE" Manifesto ===== */
+    #dgb-vbdb .vbdb-manifesto-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px;}
+    #dgb-vbdb .vbdb-manifesto-card {
+      padding: 36px; border-radius: 20px; position: relative; overflow:hidden;
+    }
+    #dgb-vbdb .vbdb-manifesto-card.no { background: #f7f7f7; border: 1px solid #ececec;}
+    #dgb-vbdb .vbdb-manifesto-card.yes { background: linear-gradient(160deg,#1a1a1a,#2c2c2c); color:#fff;}
+    #dgb-vbdb .vbdb-manifesto-card h3 { font-size: 24px !important;}
+    #dgb-vbdb .vbdb-manifesto-card.yes h3 { color: #fff !important;}
+    #dgb-vbdb .vbdb-manifesto-card.yes p, #dgb-vbdb .vbdb-manifesto-card.yes li { color: rgba(255,255,255,.78) !important;}
+    #dgb-vbdb .vbdb-manifesto-card ul { list-style:none; padding:0; margin: 16px 0 0;}
+    #dgb-vbdb .vbdb-manifesto-card li { padding: 10px 0; padding-left: 30px; position: relative; font-size: 15px !important; color:#3a3a3a !important; border-top: 1px dashed #e2e2e2;}
+    #dgb-vbdb .vbdb-manifesto-card.yes li{ border-top: 1px dashed rgba(255,255,255,.12);}
+    #dgb-vbdb .vbdb-manifesto-card li:first-child{ border-top:0;}
+    #dgb-vbdb .vbdb-manifesto-card.no li::before{ content:"✕"; position:absolute; left: 0; top:9px; color:#c14545; font-weight:800;}
+    #dgb-vbdb .vbdb-manifesto-card.yes li::before{ content:"✓"; position:absolute; left: 0; top:9px; color:#FF7617; font-weight:800;}
+    #dgb-vbdb .vbdb-manifesto-card .vbdb-stamp{
+      position: absolute; top: 24px; right: 24px;
+      font-size: 11px !important; padding: 6px 12px; border-radius: 999px; font-weight:700 !important; letter-spacing:.08em; text-transform: uppercase;
+    }
+    #dgb-vbdb .vbdb-manifesto-card.no .vbdb-stamp{ background: #ffe1e1; color:#a73232 !important;}
+    #dgb-vbdb .vbdb-manifesto-card.yes .vbdb-stamp{ background: rgba(255,118,23,.18); color:#FF7617 !important;}
+
+    /* ===== HEADING BLOCK ===== */
+    #dgb-vbdb .vbdb-head { max-width: 760px; margin: 0 auto 50px; text-align: center;}
+    #dgb-vbdb .vbdb-head h2 { font-size: clamp(28px, 4vw, 44px) !important;}
+    #dgb-vbdb .vbdb-head p { font-size: 17px !important; color:#5a5a5a !important;}
+
+    /* ===== BENEFITS ===== */
+    #dgb-vbdb .vbdb-benefits { background: #fbfafa;}
+    #dgb-vbdb .vbdb-benefit-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px;}
+    #dgb-vbdb .vbdb-benefit {
+      background:#fff; border-radius:18px; padding: 28px;
+      border:1px solid #efefef; transition: all .3s ease; position: relative; overflow: hidden;
+    }
+    #dgb-vbdb .vbdb-benefit::after{
+      content:""; position:absolute; inset:0; border-radius:18px; pointer-events:none;
+      background: linear-gradient(135deg, rgba(255,118,23,.0), rgba(255,118,23,.08));
+      opacity:0; transition: opacity .3s ease;
+    }
+    #dgb-vbdb .vbdb-benefit:hover{ transform: translateY(-6px); border-color:#ffd6b5; box-shadow:0 20px 40px -22px rgba(255,118,23,.35);}
+    #dgb-vbdb .vbdb-benefit:hover::after{opacity:1;}
+    #dgb-vbdb .vbdb-benefit .ico {
+      width: 50px; height:50px; border-radius:14px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,#FF7617,#ff9a4d); color:#fff; margin-bottom: 16px;
+      box-shadow: 0 10px 24px -10px rgba(255,118,23,.6);
+    }
+    #dgb-vbdb .vbdb-benefit .ico svg{ width:22px; height:22px;}
+    #dgb-vbdb .vbdb-benefit h3 { font-size: 18px !important; margin-bottom: 6px !important;}
+    #dgb-vbdb .vbdb-benefit p { font-size: 14.5px !important; margin: 0 !important;}
+
+    /* ===== PROCESS ===== */
+    #dgb-vbdb .vbdb-process .vbdb-steps {
+      display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+    #dgb-vbdb .vbdb-step {
+      position: relative; background: #fff; border:1px solid #ececec; border-radius: 18px; padding: 28px;
+      transition: all .3s ease;
+    }
+    #dgb-vbdb .vbdb-step:hover { border-color:#131313; transform: translateY(-4px);}
+    #dgb-vbdb .vbdb-step .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+      font-size: 13px !important; color:#FF7617 !important; font-weight:700 !important;
+      letter-spacing: 0.1em; margin-bottom: 12px; display:block;
+    }
+    #dgb-vbdb .vbdb-step h3 { font-size: 19px !important; margin-bottom: 8px !important;}
+    #dgb-vbdb .vbdb-step p { font-size: 14.5px !important; margin: 0 !important;}
+    #dgb-vbdb .vbdb-step .arrow {
+      position: absolute; top: 32px; right: -14px; width:28px; height:28px; border-radius:50%;
+      background: #131313; color:#fff; display:flex; align-items:center; justify-content:center;
+      font-size: 14px; font-weight: 700;
+    }
+    #dgb-vbdb .vbdb-step:nth-child(3n) .arrow,
+    #dgb-vbdb .vbdb-step:last-child .arrow { display: none;}
+
+    /* ===== COMPARISON ===== */
+    #dgb-vbdb .vbdb-compare { background: linear-gradient(180deg,#fbfafa, #fff);}
+    #dgb-vbdb .vbdb-table-wrap { overflow-x: auto; border-radius: 20px; border: 1px solid #ececec; background: #fff;}
+    #dgb-vbdb .vbdb-table { width: 100%; border-collapse: collapse; min-width: 720px;}
+    #dgb-vbdb .vbdb-table th, #dgb-vbdb .vbdb-table td { padding: 18px 22px; text-align: left; font-size: 15px !important; border-bottom: 1px solid #f0f0f0;}
+    #dgb-vbdb .vbdb-table th { background: #fafafa; font-weight: 700 !important; color: #131313 !important; font-size: 13px !important; text-transform: uppercase; letter-spacing:.05em;}
+    #dgb-vbdb .vbdb-table th.us { background: #131313; color:#fff !important; position: relative;}
+    #dgb-vbdb .vbdb-table th.us::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background: linear-gradient(90deg,#FF7617,#ff9a4d);}
+    #dgb-vbdb .vbdb-table td.us { background: #fff8f1; font-weight: 600 !important; color: #131313 !important;}
+    #dgb-vbdb .vbdb-table tr:last-child td { border-bottom: 0;}
+
+    /* ===== USE CASES BENTO ===== */
+    #dgb-vbdb .vbdb-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 140px;
+      gap: 16px;
+    }
+    #dgb-vbdb .vbdb-bento-item {
+      border-radius: 18px; padding: 22px; position: relative;
+      background: #fff; border: 1px solid #ececec; overflow: hidden;
+      transition: all .3s ease;
+    }
+    #dgb-vbdb .vbdb-bento-item:hover{ transform: translateY(-4px); border-color:#FF7617;}
+    #dgb-vbdb .vbdb-bento-item .label{ font-weight:700 !important; color:#131313 !important; font-size:15px !important; position: relative; z-index:2;}
+    #dgb-vbdb .vbdb-bento-item .ic{ position:absolute; bottom: -10px; right: -10px; font-size: 92px; opacity:.08; line-height: 1;}
+    #dgb-vbdb .vbdb-bento-item.featured{ grid-column: span 2; grid-row: span 2; background: linear-gradient(160deg,#FF7617,#ff9a4d); color:#fff; border-color: transparent;}
+    #dgb-vbdb .vbdb-bento-item.featured .label{ color:#fff !important; font-size: 22px !important; line-height: 1.3;}
+    #dgb-vbdb .vbdb-bento-item.featured .desc { color: rgba(255,255,255,.85) !important; margin-top:8px; font-size: 14px !important;}
+    #dgb-vbdb .vbdb-bento-item.dark{ grid-column: span 2; background: #131313; color:#fff; border-color: transparent;}
+    #dgb-vbdb .vbdb-bento-item.dark .label{ color:#fff !important;}
+    #dgb-vbdb .vbdb-bento-item.dark .desc { color: rgba(255,255,255,.7) !important; margin-top:6px; font-size: 14px !important;}
+
+    /* ===== TOOLS MARQUEE ===== */
+    #dgb-vbdb .vbdb-tools { background:#fbfafa;}
+    #dgb-vbdb .vbdb-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}
+    #dgb-vbdb .vbdb-marquee-track { display: flex; gap: 14px; width: max-content; animation: vbdbMarquee 38s linear infinite;}
+    @keyframes vbdbMarquee { from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+    #dgb-vbdb .vbdb-chip {
+      display:inline-flex; align-items:center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      background:#fff; border: 1px solid #ececec; font-weight: 600 !important;
+      color:#131313 !important; font-size: 14px !important; white-space: nowrap;
+    }
+    #dgb-vbdb .vbdb-chip span { width:7px; height:7px; border-radius:50%; background:#FF7617;}
+
+    /* ===== TESTIMONIALS ===== */
+    #dgb-vbdb .vbdb-testi-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:22px;}
+    #dgb-vbdb .vbdb-testi {
+      background: #fff; border:1px solid #ececec; border-radius: 18px; padding: 28px;
+      position: relative;
+    }
+    #dgb-vbdb .vbdb-testi::before{
+      content:"\201C"; position:absolute; top: -10px; left: 18px;
+      font-size: 80px; line-height: 1; color: #FF7617; font-family: Georgia, serif;
+    }
+    #dgb-vbdb .vbdb-testi p { font-size: 15.5px !important; color:#2c2c2c !important; font-style: italic;}
+    #dgb-vbdb .vbdb-testi .who { display:flex; align-items:center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top:1px dashed #ececec;}
+    #dgb-vbdb .vbdb-testi .who .av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #FF7617, #ff9a4d); color:#fff; display:flex; align-items:center; justify-content:center; font-weight: 800; font-size: 16px;}
+    #dgb-vbdb .vbdb-testi .who strong { font-size: 14px !important; color:#131313 !important; display: block;}
+    #dgb-vbdb .vbdb-testi .who small { font-size: 12px !important; color:#7a7a7a !important;}
+    #dgb-vbdb .vbdb-stars { color:#FF7617; font-size: 14px; letter-spacing:2px; margin-bottom: 8px;}
+
+    /* ===== FAQ ===== */
+    #dgb-vbdb .vbdb-faq { max-width: 880px; margin: 0 auto;}
+    #dgb-vbdb .vbdb-faq details {
+      background: #fff; border: 1px solid #ececec; border-radius: 14px;
+      padding: 0; margin-bottom: 12px; overflow: hidden;
+      transition: all .25s ease;
+    }
+    #dgb-vbdb .vbdb-faq details[open]{ border-color:#FF7617; box-shadow: 0 12px 30px -18px rgba(255,118,23,.4);}
+    #dgb-vbdb .vbdb-faq summary {
+      list-style: none; cursor: pointer; padding: 20px 60px 20px 24px;
+      font-weight: 700 !important; font-size: 16px !important; color:#131313 !important;
+      position: relative;
+    }
+    #dgb-vbdb .vbdb-faq summary::-webkit-details-marker { display:none;}
+    #dgb-vbdb .vbdb-faq summary::after{
+      content:"+"; position:absolute; right: 22px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #f5f5f5; color:#131313 !important;
+      display:flex; align-items:center; justify-content:center; font-size: 18px; font-weight: 600;
+      transition: all .25s ease;
+    }
+    #dgb-vbdb .vbdb-faq details[open] summary::after { content: "−"; background:#FF7617; color:#fff !important; transform: translateY(-50%) rotate(180deg);}
+    #dgb-vbdb .vbdb-faq .a { padding: 0 24px 22px; color:#4a4a4a !important; font-size: 15px !important;}
+    #dgb-vbdb .vbdb-faq .a a { color:#FF7617 !important; font-weight: 600 !important;}
+
+    /* ===== INTERNAL LINKS ===== */
+    #dgb-vbdb .vbdb-related { background:#fbfafa;}
+    #dgb-vbdb .vbdb-related-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px;}
+    #dgb-vbdb .vbdb-related a {
+      display:flex; align-items:center; justify-content:space-between; gap: 14px;
+      background:#fff; border:1px solid #ececec; padding: 16px 18px; border-radius: 12px;
+      color:#131313 !important; font-weight:600 !important; font-size: 14.5px !important;
+      transition: all .25s ease;
+    }
+    #dgb-vbdb .vbdb-related a:hover{ border-color:#FF7617; transform: translateX(4px);}
+    #dgb-vbdb .vbdb-related a span.ar { color:#FF7617 !important; transition: transform .25s ease;}
+    #dgb-vbdb .vbdb-related a:hover span.ar { transform: translateX(4px);}
+
+    /* ===== FINAL CTA ===== */
+    #dgb-vbdb .vbdb-finalcta {
+      position: relative; padding: 90px 0;
+      background: radial-gradient(800px 500px at 80% 20%, rgba(255,118,23,.18), transparent 60%), #0e0e0e;
+      color: #fff; overflow: hidden;
+    }
+    #dgb-vbdb .vbdb-finalcta::before{
+      content:""; position:absolute; inset:0;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px; pointer-events:none;
+      mask-image: radial-gradient(700px 400px at 50% 50%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(700px 400px at 50% 50%, #000 30%, transparent 75%);
+    }
+    #dgb-vbdb .vbdb-finalcta-inner { position:relative; text-align:center; max-width: 760px; margin: 0 auto;}
+    #dgb-vbdb .vbdb-finalcta h2 { color:#fff !important; font-size: clamp(30px,4.5vw, 48px) !important;}
+    #dgb-vbdb .vbdb-finalcta h2 span{
+      background: linear-gradient(90deg,#FF7617,#ffb27a) !important;
+      -webkit-background-clip: text !important; background-clip: text !important;
+      -webkit-text-fill-color: transparent !important; color: transparent !important;
+    }
+    #dgb-vbdb .vbdb-finalcta p { color: rgba(255,255,255,.78) !important; font-size: 17px !important; margin-bottom: 28px;}
+    #dgb-vbdb .vbdb-finalcta .vbdb-btn-ghost { background: transparent !important; color:#fff !important; border-color: rgba(255,255,255,.25) !important;}
+    #dgb-vbdb .vbdb-finalcta .vbdb-btn-ghost:hover { border-color: #fff !important; }
+
+    /* ===== STICKY MOBILE CTA ===== */
+    #dgb-vbdb .vbdb-sticky {
+      display: none;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9990;
+      background: linear-gradient(135deg,#FF7617,#ff8a3a); color:#fff !important;
+      padding: 14px 18px; border-radius: 14px; font-weight:700 !important;
+      box-shadow: 0 18px 40px -12px rgba(255,118,23,.6);
+      align-items:center; justify-content:center; gap:10px; font-size: 15px !important;
+    }
+    #dgb-vbdb .vbdb-sticky svg { width: 18px; height: 18px;}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px){
+      #dgb-vbdb .vbdb-sec { padding: 64px 0;}
+      #dgb-vbdb .vbdb-hero { padding: 80px 0 64px;}
+      #dgb-vbdb .vbdb-hero-grid { grid-template-columns: 1fr; gap: 40px;}
+      #dgb-vbdb .vbdb-strip-row { grid-template-columns: repeat(2, 1fr);}
+      #dgb-vbdb .vbdb-manifesto-grid { grid-template-columns: 1fr;}
+      #dgb-vbdb .vbdb-benefit-grid { grid-template-columns: 1fr 1fr;}
+      #dgb-vbdb .vbdb-process .vbdb-steps { grid-template-columns: 1fr 1fr;}
+      #dgb-vbdb .vbdb-process .vbdb-step .arrow { display:none;}
+      #dgb-vbdb .vbdb-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px;}
+      #dgb-vbdb .vbdb-bento-item.featured { grid-column: span 2; grid-row: span 2;}
+      #dgb-vbdb .vbdb-bento-item.dark{ grid-column: span 2;}
+      #dgb-vbdb .vbdb-testi-grid { grid-template-columns: 1fr;}
+      #dgb-vbdb .vbdb-related-grid { grid-template-columns: 1fr;}
+      #dgb-vbdb .vbdb-sticky { display: flex;}
+    }
+    @media (max-width: 560px){
+      #dgb-vbdb .vbdb-benefit-grid { grid-template-columns: 1fr;}
+      #dgb-vbdb .vbdb-process .vbdb-steps { grid-template-columns: 1fr;}
+      #dgb-vbdb .vbdb-strip h3 { font-size: 28px !important;}
+      #dgb-vbdb .vbdb-bento { grid-template-columns: 1fr; grid-auto-rows: 120px;}
+      #dgb-vbdb .vbdb-bento-item.featured, #dgb-vbdb .vbdb-bento-item.dark { grid-column: span 1;}
+    }
+  </style>
+
+  <!-- ============== HERO ============== -->
+  <div class="vbdb-hero">
+    <div class="vbdb-wrap vbdb-hero-grid">
+      <div>
+        <span class="vbdb-eyebrow">Verified Business Database Provider</span>
+        <h1>
+          <span class="vbdb-stroke">Verified</span> B2B data,<br>
+          <span class="vbdb-grad">researched fresh</span> for you — never resold.
+        </h1>
+        <p class="vbdb-lead">
+          We are not a database seller. DIGIBROOD is a B2B market research partner that <strong>builds your contact database from scratch</strong> using only publicly available, ethically sourced information — tailored to your exact ideal customer profile.
+        </p>
+        <div class="vbdb-cta-row">
+          <a class="vbdb-btn vbdb-btn-primary"
+             href="https://wa.me/15558328722?text=Hi%20DIGIBROOD%20Team%2C%20I%20visited%20your%20Verified%20Business%20Database%20Provider%20page%20on%20digibrood.com%20and%20I%20want%20to%20discuss%20a%20custom%20B2B%20database%20research%20project%20for%20my%20business."
+             target="_blank" rel="noopener" aria-label="Chat with DIGIBROOD on WhatsApp">
+             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.32.17 11.88a11.83 11.83 0 0 0 1.6 5.94L0 24l6.34-1.66a11.86 11.86 0 0 0 5.71 1.46h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.44ZM12.06 21.3h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.76 1 1-3.66-.22-.37a9.4 9.4 0 0 1-1.45-5c0-5.18 4.21-9.4 9.4-9.4a9.36 9.36 0 0 1 6.65 2.76 9.36 9.36 0 0 1 2.75 6.66c0 5.18-4.22 9.4-9.4 9.4Zm5.42-7.04c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15s-.76.97-.93 1.17c-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.51l-.56-.01a1.07 1.07 0 0 0-.78.36c-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.05 2.85 1.2 3.05.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.85.12.56-.08 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+             Get a Custom Database Quote
+          </a>
+          <a class="vbdb-btn vbdb-btn-ghost" href="#vbdb-process">See How We Research →</a>
+        </div>
+        <div class="vbdb-hero-trust">
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z"/></svg> Public-source only</div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z"/></svg> 95%+ accuracy</div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z"/></svg> Built fresh per project</div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z"/></svg> No recycled lists</div>
+        </div>
+      </div>
+
+      <!-- Animated card -->
+      <div class="vbdb-mock" aria-hidden="true">
+        <div class="vbdb-mock-head">
+          <strong>Custom Research Project · #DGB-4291</strong>
+          <span class="vbdb-mock-pill">Verified</span>
+        </div>
+        <div class="vbdb-mock-row">
+          <div>
+            <div class="nm">Aarav Mehta — VP Operations</div>
+            <div class="sub">Logistics SaaS · Mumbai · 200-500 emp</div>
+          </div>
+          <span class="vbdb-mock-tag ok">Email ✓</span>
+        </div>
+        <div class="vbdb-mock-row">
+          <div>
+            <div class="nm">Priya Sharma — Founder</div>
+            <div class="sub">Interior Design Studio · Pune · 11-50</div>
+          </div>
+          <span class="vbdb-mock-tag ok">Phone ✓</span>
+        </div>
+        <div class="vbdb-mock-row">
+          <div>
+            <div class="nm">Rahul Verma — Head of Procurement</div>
+            <div class="sub">Auto Components · Chennai · 500+</div>
+          </div>
+          <span class="vbdb-mock-tag live">Researching</span>
+        </div>
+        <div class="vbdb-mock-bar"><i></i></div>
+        <div class="vbdb-mock-foot">
+          <small>Building from public sources…</small>
+          <small>78% complete</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== STAT STRIP ============== -->
+  <div class="vbdb-strip">
+    <div class="vbdb-wrap vbdb-strip-row">
+      <div><h3>1,200<span>+</span></h3><p>Custom research projects delivered</p></div>
+      <div><h3>95<span>%+</span></h3><p>Average data accuracy</p></div>
+      <div><h3>30<span>+</span></h3><p>Industry verticals covered</p></div>
+      <div><h3>0<span></span></h3><p>Recycled or stored lists sold</p></div>
+    </div>
+  </div>
+
+  <!-- ============== MANIFESTO ============== -->
+  <div class="vbdb-sec">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">The DIGIBROOD difference</span>
+        <h2>We are researchers, not data resellers.</h2>
+        <p>Most "database providers" sell you the same recycled list 500 other companies already bought. We do the opposite — we research, verify and assemble your contact data from scratch, every single time.</p>
+      </div>
+
+      <div class="vbdb-manifesto-grid">
+        <div class="vbdb-manifesto-card no">
+          <span class="vbdb-stamp">Not us</span>
+          <h3>What DIGIBROOD does NOT do</h3>
+          <ul>
+            <li>We don't sell ready-made or stored databases</li>
+            <li>We don't resell the same list to multiple clients</li>
+            <li>We don't scrape private platforms or paywalled data</li>
+            <li>We don't hand over unverified, untested records</li>
+            <li>We don't sell by "per record" pricing tricks</li>
+          </ul>
+        </div>
+        <div class="vbdb-manifesto-card yes">
+          <span class="vbdb-stamp">Our model</span>
+          <h3>What we actually do for you</h3>
+          <ul>
+            <li>We run a custom B2B market research project per client</li>
+            <li>We source only from publicly available, ethical channels</li>
+            <li>We manually verify emails, phones, designations &amp; companies</li>
+            <li>We deliver a one-of-a-kind database built only for your ICP</li>
+            <li>We document sources so you can audit every record</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== BENEFITS ============== -->
+  <div class="vbdb-sec vbdb-benefits">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Why this works</span>
+        <h2>Stop chasing ghost leads. Start reaching real decision-makers.</h2>
+        <p>A custom-researched database removes the biggest hidden cost in B2B outreach — bad data. Here's what changes when your list is built specifically for you.</p>
+      </div>
+      <div class="vbdb-benefit-grid">
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3Z"/></svg></div>
+          <h3>Compliance peace of mind</h3>
+          <p>Every record is sourced from public channels with documented origin — friendly to GDPR &amp; DPDP outreach standards.</p>
+        </div>
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-1 17-4-4 1.4-1.4L11 15.2 16.6 9.6 18 11l-7 7Z"/></svg></div>
+          <h3>Drop bounce rates under 5%</h3>
+          <p>Multi-layer email &amp; phone verification means your sender reputation, ad pixels and call lists stay clean.</p>
+        </div>
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2Zm4 4h2v-6H7v6Zm4 4h2V7h-2v14Zm4-8h2v-2h-2v2Zm4-6v14h-2V7h2Z"/></svg></div>
+          <h3>Predictable pipeline ROI</h3>
+          <p>Targeted, role-level data + valid contact paths = a campaign that actually books meetings, not just impressions.</p>
+        </div>
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2v2Zm2.07-7.75-.9.92A3.5 3.5 0 0 0 13 13h-2v-.5a4.5 4.5 0 0 1 1.31-3.18l1.24-1.26a2 2 0 1 0-3.4-1.4H8.13a4 4 0 1 1 6.94 2.59Z"/></svg></div>
+          <h3>Built for your exact ICP</h3>
+          <p>Industry, designation, geo, employee size, revenue band — we shape the criteria around your perfect buyer, not ours.</p>
+        </div>
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-7 12h-2v-2h2v2Zm0-4h-2V7h2v4Z"/></svg></div>
+          <h3>Plug-and-play for any channel</h3>
+          <p>Delivered in CRM-ready format — instantly usable for WhatsApp, email, calling, ads &amp; LinkedIn outreach.</p>
+        </div>
+        <div class="vbdb-benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 7 9 19l-5.5-5.5L5 12l4 4L19.5 5.5 21 7Z"/></svg></div>
+          <h3>Replacement guarantee</h3>
+          <p>Any record that fails verification on delivery is replaced — free. Your trust is the only thing we won't compromise on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== PROCESS ============== -->
+  <div class="vbdb-sec vbdb-process" id="vbdb-process">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Our research workflow</span>
+        <h2>How we build your database from zero.</h2>
+        <p>A transparent, six-step research process — done by humans, supported by tools, audited at every layer.</p>
+      </div>
+
+      <div class="vbdb-steps">
+        <div class="vbdb-step">
+          <span class="num">STEP 01</span>
+          <h3>ICP Discovery Brief</h3>
+          <p>We sit with you to lock the ideal customer profile — industry, designation, geo, company size, intent signals.</p>
+          <div class="arrow">→</div>
+        </div>
+        <div class="vbdb-step">
+          <span class="num">STEP 02</span>
+          <h3>Public Source Mapping</h3>
+          <p>We map 15–30 public sources where your audience lives — registries, directories, associations, public profiles.</p>
+          <div class="arrow">→</div>
+        </div>
+        <div class="vbdb-step">
+          <span class="num">STEP 03</span>
+          <h3>Manual Data Research</h3>
+          <p>Trained analysts extract relevant company &amp; contact records — no recycled exports, no stored buckets.</p>
+          <div class="arrow">→</div>
+        </div>
+        <div class="vbdb-step">
+          <span class="num">STEP 04</span>
+          <h3>Multi-Layer Verification</h3>
+          <p>SMTP email checks, phone validation, designation re-confirmation and de-duplication across 3 sources.</p>
+          <div class="arrow">→</div>
+        </div>
+        <div class="vbdb-step">
+          <span class="num">STEP 05</span>
+          <h3>Enrichment</h3>
+          <p>We add LinkedIn URL, revenue band, employee count, location and intent fields where publicly available.</p>
+          <div class="arrow">→</div>
+        </div>
+        <div class="vbdb-step">
+          <span class="num">STEP 06</span>
+          <h3>Secure Delivery</h3>
+          <p>You receive a clean Excel/CSV/Sheets file (or direct CRM push) plus a usage &amp; sourcing notes document.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== COMPARISON ============== -->
+  <div class="vbdb-sec vbdb-compare">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">DIGIBROOD vs traditional vendors</span>
+        <h2>Why custom research beats a "downloaded list".</h2>
+        <p>The real cost of cheap data isn't the file price — it's the bounced emails, blocked numbers, blacklisted domains and lost deals.</p>
+      </div>
+
+      <div class="vbdb-table-wrap">
+        <table class="vbdb-table">
+          <thead>
+            <tr>
+              <th>What you compare</th>
+              <th>Typical Database Sellers</th>
+              <th class="us">DIGIBROOD Research</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data origin</td>
+              <td>Recycled stored lists</td>
+              <td class="us">Fresh research from public sources</td>
+            </tr>
+            <tr>
+              <td>Customisation</td>
+              <td>Pre-segmented buckets</td>
+              <td class="us">100% built around your ICP brief</td>
+            </tr>
+            <tr>
+              <td>Same list given to others?</td>
+              <td>Yes — bought by 100s</td>
+              <td class="us">Never — yours alone</td>
+            </tr>
+            <tr>
+              <td>Verification depth</td>
+              <td>Bulk automated only</td>
+              <td class="us">Manual + SMTP + phone + role re-check</td>
+            </tr>
+            <tr>
+              <td>Average bounce rate</td>
+              <td>30–60%</td>
+              <td class="us">Under 5%</td>
+            </tr>
+            <tr>
+              <td>Compliance transparency</td>
+              <td>Opaque</td>
+              <td class="us">Documented public sources, auditable</td>
+            </tr>
+            <tr>
+              <td>Replacement on bad data</td>
+              <td>Rarely honoured</td>
+              <td class="us">Free replacement guarantee</td>
+            </tr>
+            <tr>
+              <td>Ideal for</td>
+              <td>Spray-and-pray outreach</td>
+              <td class="us">Serious sales &amp; marketing teams</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== USE CASES BENTO ============== -->
+  <div class="vbdb-sec">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Industry use cases</span>
+        <h2>Built for B2B teams chasing real revenue.</h2>
+        <p>Whether you sell to founders, procurement heads, doctors, NRIs or HNIs — we've researched data for every kind of buyer.</p>
+      </div>
+
+      <div class="vbdb-bento">
+        <div class="vbdb-bento-item featured">
+          <div class="label">SaaS &amp; IT founders, CXOs &amp; decision-makers</div>
+          <div class="desc">Targeted outreach lists by tech stack, funding stage, headcount, region — perfect for outbound SDR motions.</div>
+          <div class="ic">⚡</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Real Estate &amp; Developers</div>
+          <div class="ic">🏗</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Education &amp; EdTech leads</div>
+          <div class="ic">🎓</div>
+        </div>
+        <div class="vbdb-bento-item dark">
+          <div class="label">HNI &amp; NRI buyer databases</div>
+          <div class="desc">For premium real estate, wealth, luxury &amp; concierge services.</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Manufacturing &amp; Industrial</div>
+          <div class="ic">🏭</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Healthcare &amp; Pharma</div>
+          <div class="ic">⚕</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Logistics &amp; Supply Chain</div>
+          <div class="ic">🚚</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Architects &amp; Interiors</div>
+          <div class="ic">📐</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Export &amp; Import Trade</div>
+          <div class="ic">🌐</div>
+        </div>
+        <div class="vbdb-bento-item">
+          <div class="label">Finance, Insurance &amp; Wealth</div>
+          <div class="ic">💼</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== TOOLS / TECH ============== -->
+  <div class="vbdb-sec vbdb-tools">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Tools &amp; technology stack</span>
+        <h2>Public-source-only research, accelerated by serious tooling.</h2>
+        <p>We never use data we don't have a legal right to use. Our stack accelerates verification — never replaces consent or compliance.</p>
+      </div>
+    </div>
+
+    <div class="vbdb-marquee">
+      <div class="vbdb-marquee-track">
+        <span class="vbdb-chip"><span></span>Public Government Registries</span>
+        <span class="vbdb-chip"><span></span>MCA / Trade Directories</span>
+        <span class="vbdb-chip"><span></span>LinkedIn Public Profiles</span>
+        <span class="vbdb-chip"><span></span>Industry Associations</span>
+        <span class="vbdb-chip"><span></span>Hunter / Snov.io</span>
+        <span class="vbdb-chip"><span></span>Apollo (public layer)</span>
+        <span class="vbdb-chip"><span></span>ZeroBounce</span>
+        <span class="vbdb-chip"><span></span>NeverBounce</span>
+        <span class="vbdb-chip"><span></span>Truecaller-style validation</span>
+        <span class="vbdb-chip"><span></span>Custom Research Sheets</span>
+        <span class="vbdb-chip"><span></span>HubSpot CRM Push</span>
+        <span class="vbdb-chip"><span></span>Zoho CRM Push</span>
+        <span class="vbdb-chip"><span></span>Salesforce CRM Push</span>
+        <span class="vbdb-chip"><span></span>Google Sheets Live Sync</span>
+        <span class="vbdb-chip"><span></span>WhatsApp Outreach Ready</span>
+        <!-- duplicate for seamless marquee -->
+        <span class="vbdb-chip"><span></span>Public Government Registries</span>
+        <span class="vbdb-chip"><span></span>MCA / Trade Directories</span>
+        <span class="vbdb-chip"><span></span>LinkedIn Public Profiles</span>
+        <span class="vbdb-chip"><span></span>Industry Associations</span>
+        <span class="vbdb-chip"><span></span>Hunter / Snov.io</span>
+        <span class="vbdb-chip"><span></span>Apollo (public layer)</span>
+        <span class="vbdb-chip"><span></span>ZeroBounce</span>
+        <span class="vbdb-chip"><span></span>NeverBounce</span>
+        <span class="vbdb-chip"><span></span>Truecaller-style validation</span>
+        <span class="vbdb-chip"><span></span>Custom Research Sheets</span>
+        <span class="vbdb-chip"><span></span>HubSpot CRM Push</span>
+        <span class="vbdb-chip"><span></span>Zoho CRM Push</span>
+        <span class="vbdb-chip"><span></span>Salesforce CRM Push</span>
+        <span class="vbdb-chip"><span></span>Google Sheets Live Sync</span>
+        <span class="vbdb-chip"><span></span>WhatsApp Outreach Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== TESTIMONIALS ============== -->
+  <div class="vbdb-sec">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">What clients say</span>
+        <h2>Real outcomes from real research projects.</h2>
+      </div>
+
+      <div class="vbdb-testi-grid">
+        <div class="vbdb-testi">
+          <div class="vbdb-stars">★★★★★</div>
+          <p>Our previous "list provider" gave us a 47% bounce rate. DIGIBROOD's custom-researched database came in at under 4%. We booked 22 demos in the first 30 days.</p>
+          <div class="who">
+            <div class="av">RK</div>
+            <div><strong>Rohit K.</strong><small>Head of Growth · B2B SaaS</small></div>
+          </div>
+        </div>
+        <div class="vbdb-testi">
+          <div class="vbdb-stars">★★★★★</div>
+          <p>What I respect most is the transparency — they tell you exactly which public source each record came from. No black-box "lead scoring" theatre. Just clean, real data.</p>
+          <div class="who">
+            <div class="av">SP</div>
+            <div><strong>Shruti P.</strong><small>Founder · Premium Real Estate Brand</small></div>
+          </div>
+        </div>
+        <div class="vbdb-testi">
+          <div class="vbdb-stars">★★★★★</div>
+          <p>We needed an NRI buyer database for a luxury launch — niche, sensitive, hard to research. The DIGIBROOD team built it in 9 days and our WhatsApp conversion was 6.4%.</p>
+          <div class="who">
+            <div class="av">AM</div>
+            <div><strong>Aniket M.</strong><small>CMO · Luxury Developer</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FAQ ============== -->
+  <div class="vbdb-sec vbdb-benefits">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Frequently asked</span>
+        <h2>Everything you'd ask a senior research lead.</h2>
+      </div>
+
+      <div class="vbdb-faq">
+        <details open>
+          <summary>Do you sell ready-made or stored databases?</summary>
+          <div class="a">No. DIGIBROOD does not sell, store or resell any pre-built database. Every project is a fresh B2B market research engagement — we research and assemble the contact data from scratch, exclusively for you, based on your ICP brief.</div>
+        </details>
+        <details>
+          <summary>Where exactly does the data come from?</summary>
+          <div class="a">Only from publicly available sources — government registries (MCA, trade), company websites, public LinkedIn profiles, industry associations, public APIs, business directories, news sources and trade publications. We document every source so you can audit it.</div>
+        </details>
+        <details>
+          <summary>How long does a research project take?</summary>
+          <div class="a">Most custom database research projects take 3–10 working days depending on scope, geography and verification depth. Niche research (NRI, HNI, very specific designations) may take longer.</div>
+        </details>
+        <details>
+          <summary>What is your accuracy guarantee?</summary>
+          <div class="a">We target a 95%+ verified accuracy rate at delivery. Any record that fails on delivery-day verification is replaced free of charge under our replacement policy.</div>
+        </details>
+        <details>
+          <summary>Is this approach GDPR / DPDP-friendly?</summary>
+          <div class="a">Our methodology is built around public-source-only research and documented sourcing. We strongly recommend our clients combine our data with their own consent &amp; opt-out workflows for full GDPR / DPDP Act compliance during outreach.</div>
+        </details>
+        <details>
+          <summary>Can I get a sample before committing?</summary>
+          <div class="a">Yes. After the discovery brief we can share a small representative sample of researched records so you can test deliverability and quality before the full project is greenlit.</div>
+        </details>
+        <details>
+          <summary>What format do I receive the database in?</summary>
+          <div class="a">Excel, CSV, Google Sheets (live-synced) or direct push into HubSpot, Zoho or Salesforce CRMs. We also format it for WhatsApp, bulk SMS and email tools on request.</div>
+        </details>
+        <details>
+          <summary>Do you handle B2C, NRI or HNI databases?</summary>
+          <div class="a">Yes. We run specialised research projects for NRI buyers, HNI segments, premium B2C, education leads and more — sourced strictly from public &amp; ethical channels.</div>
+        </details>
+        <details>
+          <summary>Can you integrate this with my outreach campaigns?</summary>
+          <div class="a">Absolutely. Pair this with our <a href="/whatsapp-marketing-services">WhatsApp Marketing</a>, <a href="/cold-email-marketing-services">Cold Email Marketing</a> or <a href="/b2b-lead-generation-services">B2B Lead Generation</a> services and we'll handle the data, the campaign and the conversion together.</div>
+        </details>
+        <details>
+          <summary>What if some records still bounce after delivery?</summary>
+          <div class="a">Under our replacement guarantee, any verified record that bounces or comes back invalid within the agreed window is replaced free of cost — no questions asked.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== INTERNAL LINKS ============== -->
+  <div class="vbdb-sec vbdb-related">
+    <div class="vbdb-wrap">
+      <div class="vbdb-head">
+        <span class="vbdb-eyebrow">Pair this service with</span>
+        <h2>Turn researched data into booked revenue.</h2>
+        <p>A clean database is fuel. Pair it with the right outreach engine and your pipeline compounds.</p>
+      </div>
+
+      <div class="vbdb-related-grid">
+        <a href="/b2b-lead-generation-services">B2B Lead Generation Services <span class="ar">→</span></a>
+        <a href="/whatsapp-marketing-services">WhatsApp Marketing Services <span class="ar">→</span></a>
+        <a href="/cold-email-marketing-services">Cold Email Marketing <span class="ar">→</span></a>
+        <a href="/bulk-sms-marketing-services">Bulk SMS Marketing <span class="ar">→</span></a>
+        <a href="/lead-generation-messaging-marketing">Lead Generation &amp; Messaging <span class="ar">→</span></a>
+        <a href="/appointment-booking-funnel-setup">Appointment Booking Funnels <span class="ar">→</span></a>
+        <a href="/marketing-funnel-automation">Marketing Funnel Automation <span class="ar">→</span></a>
+        <a href="/ai-calling-service/">AI Calling Service <span class="ar">→</span></a>
+        <a href="/conversion-rate-optimization-services">Conversion Rate Optimization <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FINAL CTA ============== -->
+  <div class="vbdb-finalcta">
+    <div class="vbdb-wrap vbdb-finalcta-inner">
+      <span class="vbdb-eyebrow" style="background:rgba(255,118,23,.18); color:#FF7617;">Start your custom research</span>
+      <h2>Get a database <span>built from scratch</span> for your exact buyer.</h2>
+      <p>Tell us your ICP. We'll come back with a research scope, sample, timeline and a fixed price — no obligation.</p>
+      <div class="vbdb-cta-row" style="justify-content:center;">
+        <a class="vbdb-btn vbdb-btn-primary"
+           href="https://wa.me/15558328722?text=Hi%20DIGIBROOD%20Team%2C%20I%20visited%20your%20Verified%20Business%20Database%20Provider%20page%20on%20digibrood.com%20and%20I%20want%20to%20discuss%20a%20custom%20B2B%20database%20research%20project%20for%20my%20business."
+           target="_blank" rel="noopener">
+           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.32.17 11.88a11.83 11.83 0 0 0 1.6 5.94L0 24l6.34-1.66a11.86 11.86 0 0 0 5.71 1.46h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.44ZM12.06 21.3h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.76 1 1-3.66-.22-.37a9.4 9.4 0 0 1-1.45-5c0-5.18 4.21-9.4 9.4-9.4a9.36 9.36 0 0 1 6.65 2.76 9.36 9.36 0 0 1 2.75 6.66c0 5.18-4.22 9.4-9.4 9.4Zm5.42-7.04c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15s-.76.97-.93 1.17c-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.51l-.56-.01a1.07 1.07 0 0 0-.78.36c-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.05 2.85 1.2 3.05.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.85.12.56-.08 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+           Chat on WhatsApp Now
+        </a>
+        <a class="vbdb-btn vbdb-btn-ghost" href="/contact">Request a Sample →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== STICKY MOBILE CTA ============== -->
+  <a class="vbdb-sticky"
+     href="https://wa.me/15558328722?text=Hi%20DIGIBROOD%20Team%2C%20I%20visited%20your%20Verified%20Business%20Database%20Provider%20page%20on%20digibrood.com%20and%20I%20want%20to%20discuss%20a%20custom%20B2B%20database%20research%20project%20for%20my%20business."
+     target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.32.17 11.88a11.83 11.83 0 0 0 1.6 5.94L0 24l6.34-1.66a11.86 11.86 0 0 0 5.71 1.46h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.44Z"/></svg>
+    Get a Custom Database Quote
+  </a>
+
+  <!-- ============== STRUCTURED DATA: Service + FAQ ============== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Verified Business Database Provider",
+        "serviceType": "Custom B2B Database Research",
+        "provider": {
+          "@type": "Organization",
+          "name": "DIGIBROOD",
+          "url": "https://digibrood.com",
+          "sameAs": ["https://digibrood.in"]
+        },
+        "areaServed": "Global",
+        "description": "DIGIBROOD is a verified business database provider that operates as a B2B market research firm. We do not sell ready-made databases. We research, verify and build custom B2B contact databases from publicly available sources, tailored to each client's ideal customer profile.",
+        "url": "https://digibrood.com/verified-business-database-provider",
+        "audience": {"@type":"BusinessAudience","audienceType":"B2B sales, marketing and growth teams"},
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://wa.me/15558328722"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"Do you sell ready-made or stored databases?","acceptedAnswer":{"@type":"Answer","text":"No. DIGIBROOD does not sell, store or resell pre-built databases. Every project is a fresh B2B market research engagement — we build the contact data from scratch, exclusively for you, based on your ICP."}},
+          {"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Only from publicly available sources — government registries, company websites, public LinkedIn profiles, industry associations, public APIs, business directories, news and trade publications. Every source is documented for audit."}},
+          {"@type":"Question","name":"How long does a research project take?","acceptedAnswer":{"@type":"Answer","text":"Most custom database research projects take 3–10 working days depending on scope, geography and verification depth."}},
+          {"@type":"Question","name":"What is your accuracy guarantee?","acceptedAnswer":{"@type":"Answer","text":"We target 95%+ verified accuracy. Any record failing on delivery-day verification is replaced free under our replacement policy."}},
+          {"@type":"Question","name":"Is this GDPR and DPDP friendly?","acceptedAnswer":{"@type":"Answer","text":"Our methodology uses public-source-only research with documented sourcing. We recommend pairing this with consent and opt-out workflows during outreach for full GDPR and DPDP compliance."}},
+          {"@type":"Question","name":"Can I get a sample first?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the discovery brief we share a small representative sample so you can test deliverability and quality."}},
+          {"@type":"Question","name":"What format do I receive the database in?","acceptedAnswer":{"@type":"Answer","text":"Excel, CSV, Google Sheets, or direct push into HubSpot, Zoho or Salesforce CRM. WhatsApp, SMS and email-tool ready formats are also available."}},
+          {"@type":"Question","name":"Do you handle B2C, NRI or HNI databases?","acceptedAnswer":{"@type":"Answer","text":"Yes. We run specialised research projects for NRI buyers, HNI segments, premium B2C, education leads and more — strictly from public and ethical channels."}},
+          {"@type":"Question","name":"What if records bounce after delivery?","acceptedAnswer":{"@type":"Answer","text":"Any verified record that bounces or comes back invalid within the agreed window is replaced free of charge under our replacement guarantee."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+</section>
